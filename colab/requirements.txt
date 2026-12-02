@@ -1,0 +1,16 @@
+# Colab env for ForceBand / EMG2Force. Edit here -> setup_env.sh rebuilds the cached env.
+# Pinned to the versions the README says were tested (Python 3.10). cu128 wheels run on L4 / A100 / G4.
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.9.1
+timm==1.0.26
+pytorch-lightning==2.6.1
+h5py==3.16.0
+numpy==2.2.6
+scipy==1.13.1
+matplotlib==3.9.2
+opencv-python-headless==4.10.0.84
+tqdm==4.67.3
+tensorboard          # TensorBoardLogger in finetune.py / train.py
+pandas
+huggingface_hub
+ipykernel
