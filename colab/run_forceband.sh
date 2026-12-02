@@ -10,13 +10,19 @@
 # Expected (README, sensor units ÷18 ≈ N):
 #   eval teacher-forced, mean over fingers: MAE 17.63 | RMSE 39.85 | R² 0.453 | Pearson r 0.698
 #   demo_val, driven fingers (thumb/index/middle): zero-shot MAE 46.0 RMSE 59.3 -> calibrated MAE 9.5 RMSE 16.3
+# Paths default to the Colab/Drive layout; override with env vars elsewhere (e.g. Kaggle):
+#   CODE (repo checkout), DATA (root holding datasets/ and forceband/), SPLITS, CKPT, OUT
 set -euo pipefail
-findmnt /content/drive >/dev/null || { echo "Google Drive is not mounted at /content/drive" >&2; exit 1; }
-cd /content/drive/MyDrive/it/fpt/work/code/ForceBand
-D=/content/drive/MyDrive/it/fpt/work/data
-SPLITS=$D/datasets/forceband_release/splits
-CKPT=$D/forceband/checkpoints/emg2force_prevforce_dinov2.ckpt
-OUT=$D/forceband/results
+D=${DATA:-/content/drive/MyDrive/it/fpt/work/data}
+CODE=${CODE:-/content/drive/MyDrive/it/fpt/work/code/ForceBand}
+SPLITS=${SPLITS:-$D/datasets/forceband_release/splits}
+CKPT=${CKPT:-$D/forceband/checkpoints/emg2force_prevforce_dinov2.ckpt}
+OUT=${OUT:-$D/forceband/results}
+case "$D $CODE $OUT" in
+  */content/drive/*) findmnt /content/drive >/dev/null || { echo "Google Drive is not mounted at /content/drive" >&2; exit 1; } ;;
+esac
+cd "$CODE"
+mkdir -p "$OUT"
 NW=${NUM_WORKERS:-$(( $(nproc) > 8 ? 8 : $(nproc) ))}
 group=${1:?group}
 
